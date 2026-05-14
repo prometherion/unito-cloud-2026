@@ -1,0 +1,8 @@
+apiVersion: example.com/v1alpha1
+kind: Greeting
+metadata:
+  name: hello
+  namespace: default
+spec:
+  message: "Hello from the API server"
+  audience: course

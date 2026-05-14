@@ -1,0 +1,54 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: greetings.example.com
+spec:
+  group: example.com
+  scope: Namespaced
+  names:
+    kind: Greeting
+    plural: greetings
+    singular: greeting
+    shortNames: [greet]
+  versions:
+  - name: v1alpha1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        required: [spec]
+        properties:
+          spec:
+            type: object
+            required: [message]
+            properties:
+              message:
+                type: string
+                minLength: 1
+                maxLength: 140
+                description: "What the greeting says"
+              audience:
+                type: string
+                enum: [world, course, instructor]
+                default: world
+            x-kubernetes-validations:
+            - rule: "self.audience != 'instructor' || size(self.message) > 10"
+              message: "An instructor greeting must be longer than 10 chars"
+          status:
+            type: object
+            properties:
+              greeted:
+                type: boolean
+              lastGreetedAt:
+                type: string
+                format: date-time
+              observedGeneration:
+                type: integer
+    subresources:
+      status: {}
+    additionalPrinterColumns:
+    - { name: Message,  type: string,  jsonPath: .spec.message }
+    - { name: Audience, type: string,  jsonPath: .spec.audience }
+    - { name: Greeted,  type: boolean, jsonPath: .status.greeted }
+    - { name: Age,      type: date,    jsonPath: .metadata.creationTimestamp }

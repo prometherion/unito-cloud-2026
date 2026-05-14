@@ -1,0 +1,23 @@
+{
+  "name": "helm-operators-course",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lesson-01": "slidev lesson-01-kubernetes-crash-course/slides.md --open",
+    "lesson-02": "slidev lesson-02-helm-fundamentals/slides.md --open",
+    "lesson-03": "slidev lesson-03-authoring-helm-charts/slides.md --open",
+    "lesson-04": "slidev lesson-04-advanced-helm-and-delivery/slides.md --open",
+    "lesson-05": "slidev lesson-05-operators-fundamentals/slides.md --open",
+    "lesson-06": "slidev lesson-06-building-an-operator/slides.md --open",
+    "export:lesson-01": "slidev export lesson-01-kubernetes-crash-course/slides.md",
+    "export:lesson-02": "slidev export lesson-02-helm-fundamentals/slides.md",
+    "export:lesson-03": "slidev export lesson-03-authoring-helm-charts/slides.md",
+    "export:lesson-04": "slidev export lesson-04-advanced-helm-and-delivery/slides.md",
+    "export:lesson-05": "slidev export lesson-05-operators-fundamentals/slides.md",
+    "export:lesson-06": "slidev export lesson-06-building-an-operator/slides.md"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^0.49.0",
+    "@slidev/theme-seriph": "^0.25.0"
+  }
+}

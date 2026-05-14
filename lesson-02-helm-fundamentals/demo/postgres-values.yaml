@@ -1,0 +1,32 @@
+# Values for the bitnami/postgresql chart.
+# Compatible with chart versions in the 16.x line.
+
+auth:
+  username: app
+  password: changeme
+  database: appdb
+
+primary:
+  persistence:
+    enabled: true
+    size: 1Gi
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+# Disable metrics & TLS — keep the lab cluster small.
+metrics:
+  enabled: false
+tls:
+  enabled: false
+
+# Bitnami images: turn off the extras the chart pulls by default
+# so the first install is quick on a laptop.
+volumePermissions:
+  enabled: false
+shmVolume:
+  enabled: true

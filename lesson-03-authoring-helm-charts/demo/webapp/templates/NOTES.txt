@@ -1,0 +1,11 @@
+{{- if .Values.ingress.enabled }}
+Visit your app:
+  http://{{ .Values.ingress.host }}{{ .Values.ingress.path }}
+{{- else }}
+Forward to your laptop:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "webapp.fullname" . }} 8080:{{ .Values.service.port }}
+  then open http://localhost:8080
+{{- end }}
+
+Release: {{ .Release.Name }}/{{ .Release.Namespace }} (revision {{ .Release.Revision }})
+Chart:   {{ .Chart.Name }}-{{ .Chart.Version }}

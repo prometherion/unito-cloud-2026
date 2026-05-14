@@ -1,0 +1,13 @@
+# Flux HelmRepository pointing at an OCI registry.
+# Replace CHANGEME with the handle you pushed the Lesson 3 chart to,
+# e.g. `sed "s/CHANGEME/$USER/" demo/helmrepository.yaml | kubectl apply -f -`.
+
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: charts
+  namespace: flux-system
+spec:
+  type: oci
+  url: oci://ttl.sh/prometherion
+  interval: 5m

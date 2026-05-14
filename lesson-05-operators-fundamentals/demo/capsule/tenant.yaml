@@ -1,0 +1,26 @@
+apiVersion: capsule.clastix.io/v1beta2
+kind: Tenant
+metadata:
+  name: alice
+spec:
+  owners:
+  - name: alice
+    kind: User
+  namespaceOptions:
+    # The tenant can create at most 3 namespaces.
+    quota: 3
+  resourceQuotas:
+    items:
+    - hard:
+        cpu: "2"
+        memory: 4Gi
+        pods: "10"
+  networkPolicies:
+    items:
+    - podSelector: {}
+      policyTypes: [Ingress]
+      ingress:
+      - from:
+        - namespaceSelector:
+            matchLabels:
+              capsule.clastix.io/tenant: alice

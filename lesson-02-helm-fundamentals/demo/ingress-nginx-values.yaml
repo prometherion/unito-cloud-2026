@@ -1,0 +1,32 @@
+# Values for the ingress-nginx chart, tuned for our kind cluster.
+# The kind nodes are labelled ingress-ready=true (see lesson-01 kind.yaml),
+# and host ports 80/443 are mapped to the control-plane node.
+
+controller:
+  # Run the controller on the kind control-plane node where the host ports map.
+  nodeSelector:
+    ingress-ready: "true"
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: Exists
+      effect: NoSchedule
+    - key: "node-role.kubernetes.io/master"
+      operator: Exists
+      effect: NoSchedule
+
+  # Bind the controller pod to the host's 80/443.
+  hostPort:
+    enabled: true
+
+  # No cloud load balancer in kind, so don't ask for one.
+  service:
+    type: NodePort
+
+  # The controller publishes ingress.status.loadBalancer.ingress.
+  # With NodePort + hostPort, point it at localhost so DNS in the
+  # cluster resolves predictably.
+  publishService:
+    enabled: false
+
+  # Pick up Ingress objects even if they don't set ingressClassName.
+  watchIngressWithoutClass: true

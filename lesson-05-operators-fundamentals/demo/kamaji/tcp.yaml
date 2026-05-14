@@ -1,0 +1,23 @@
+apiVersion: kamaji.clastix.io/v1alpha1
+kind: TenantControlPlane
+metadata:
+  name: tenant-01
+  namespace: kamaji-tenants
+spec:
+  controlPlane:
+    deployment:
+      replicas: 1
+    service:
+      serviceType: NodePort
+  kubernetes:
+    version: v1.30.0
+    kubelet:
+      cgroupfs: systemd
+    admissionControllers:
+    - ResourceQuota
+    - LimitRanger
+  networkProfile:
+    port: 31443
+  addons:
+    coreDNS: {}
+    kubeProxy: {}

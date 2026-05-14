@@ -1,0 +1,23 @@
+# Bitnami MinIO chart values for the CNPG backup lab.
+# Single-node MinIO acting as an S3-compatible backup target.
+
+mode: standalone
+
+auth:
+  rootUser: minio
+  rootPassword: minio12345
+
+defaultBuckets: "backups"
+
+persistence:
+  size: 2Gi
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 256Mi
+  limits:
+    memory: 512Mi
+
+service:
+  type: ClusterIP

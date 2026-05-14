@@ -1,0 +1,12 @@
+apiVersion: v2
+name: webapp
+description: Reference chart for Lesson 3 — Helmifies the Lesson 1 web frontend
+type: application
+version: 0.1.1
+appVersion: "1.0"
+maintainers:
+- name: Dario Tranchitella
+  email: dario@clastix.io
+keywords:
+- demo
+- course

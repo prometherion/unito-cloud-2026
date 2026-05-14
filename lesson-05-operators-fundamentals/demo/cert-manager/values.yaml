@@ -1,0 +1,26 @@
+# Minimal cert-manager values for the kind lab.
+crds:
+  enabled: true
+  keep: false
+
+prometheus:
+  enabled: false
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+
+webhook:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+
+cainjector:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi

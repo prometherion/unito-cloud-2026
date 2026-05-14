@@ -1,0 +1,37 @@
+# Default values for the webapp chart.
+
+replicaCount: 3
+
+image:
+  repository: nginxdemos/hello
+  tag: plain-text
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  host: localhost
+  path: /
+
+# Injected into the pod as environment variables.
+config:
+  WELCOME: "Hello from your own chart"
+  LOG_LEVEL: info
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+probes:
+  enabled: true
+
+nameOverride: ""
+fullnameOverride: ""
